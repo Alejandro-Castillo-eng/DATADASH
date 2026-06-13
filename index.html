@@ -1,0 +1,181 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Dashboard de Matricula 2023</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <main class="app-shell">
+      <aside class="sidebar">
+        <div class="brand">
+          <span class="brand-mark">UTP</span>
+          <div>
+            <h1>Matricula 2023</h1>
+            <p>Exploracion interactiva</p>
+          </div>
+        </div>
+
+        <section class="filter-panel" aria-label="Filtros">
+          <div class="filter-head">
+            <h2>Filtros</h2>
+            <button class="icon-button" id="resetFilters" type="button" title="Limpiar filtros" aria-label="Limpiar filtros">
+              ↺
+            </button>
+          </div>
+
+          <label>
+            Buscar carrera
+            <input id="programSearch" type="search" placeholder="Ej. Derecho, Industrial" autocomplete="off" />
+          </label>
+
+          <label>
+            Modalidad
+            <select id="studyModeFilter"></select>
+          </label>
+
+          <label>
+            Genero
+            <select id="genderFilter"></select>
+          </label>
+
+          <label>
+            Facultad
+            <select id="facultyFilter"></select>
+          </label>
+
+          <label>
+            Campus
+            <select id="campusFilter"></select>
+          </label>
+
+          <label>
+            Departamento
+            <select id="departmentFilter"></select>
+          </label>
+
+          <label>
+            Rango de edad
+            <select id="ageFilter"></select>
+          </label>
+        </section>
+      </aside>
+
+      <section class="content">
+        <header class="page-header">
+          <div>
+            <p class="eyebrow">Dataset limpio</p>
+            <h2>Resumen de matricula estudiantil</h2>
+          </div>
+          <div class="status-pill" id="activeFilterCount">Sin filtros activos</div>
+        </header>
+
+        <section class="metrics-grid" aria-label="Indicadores principales">
+          <article class="metric-card">
+            <span>Estudiantes</span>
+            <strong id="totalStudents">-</strong>
+            <small id="studentShare">100% del dataset</small>
+          </article>
+          <article class="metric-card">
+            <span>Pago marzo 2023</span>
+            <strong id="paymentRate">-</strong>
+            <small id="paymentCount">-</small>
+          </article>
+          <article class="metric-card">
+            <span>Con curso en riesgo</span>
+            <strong id="riskRate">-</strong>
+            <small id="riskCount">-</small>
+          </article>
+          <article class="metric-card">
+            <span>Cursos promedio</span>
+            <strong id="avgCourses">-</strong>
+            <small>Inscritos por estudiante</small>
+          </article>
+        </section>
+
+        <section class="dashboard-grid">
+          <article class="panel wide">
+            <div class="panel-header">
+              <div>
+                <h3>Programas con mayor matricula</h3>
+                <p>Top 10 del subconjunto filtrado</p>
+              </div>
+            </div>
+            <div id="programChart" class="bar-chart"></div>
+          </article>
+
+          <article class="panel">
+            <div class="panel-header">
+              <div>
+                <h3>Modalidad</h3>
+                <p>Distribucion por estudio</p>
+              </div>
+            </div>
+            <div class="donut-wrap">
+              <div class="donut" id="modeDonut"></div>
+              <div id="modeLegend" class="legend"></div>
+            </div>
+          </article>
+
+          <article class="panel">
+            <div class="panel-header">
+              <div>
+                <h3>Genero</h3>
+                <p>M, F y U</p>
+              </div>
+            </div>
+            <div id="genderChart" class="compact-bars"></div>
+          </article>
+
+          <article class="panel">
+            <div class="panel-header">
+              <div>
+                <h3>Edad</h3>
+                <p>Rangos unificados</p>
+              </div>
+            </div>
+            <div id="ageChart" class="compact-bars"></div>
+          </article>
+
+          <article class="panel wide">
+            <div class="panel-header">
+              <div>
+                <h3>Facultades</h3>
+                <p>Participacion por facultad</p>
+              </div>
+            </div>
+            <div id="facultyChart" class="bar-chart short"></div>
+          </article>
+        </section>
+
+        <section class="panel table-panel">
+          <div class="panel-header">
+            <div>
+              <h3>Detalle</h3>
+              <p>Primeros 50 registros del resultado filtrado</p>
+            </div>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Programa</th>
+                  <th>Facultad</th>
+                  <th>Modalidad</th>
+                  <th>Genero</th>
+                  <th>Edad</th>
+                  <th>Campus</th>
+                  <th>Riesgo</th>
+                </tr>
+              </thead>
+              <tbody id="detailRows"></tbody>
+            </table>
+          </div>
+        </section>
+      </section>
+    </main>
+
+    <script src="./app.js"></script>
+  </body>
+</html>
